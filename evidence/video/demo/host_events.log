@@ -1,0 +1,10 @@
+[host 23:47:07] demo: traffic started
+[host 23:47:53] demo: LAN A cable cut
+[host 23:48:09] demo: LAN A cable restored
+[host 23:48:20] demo: LAN B cable cut
+[host 23:48:34] demo: LAN B cable restored
+[host 23:48:45] demo: switch A reboots (links stay up, nothing forwarded)
+[host 23:49:01] demo: switch A forwarding again
+[host 23:49:12] demo: both networks down
+[host 23:49:26] demo: both networks back
+[host 23:49:39] demo: the breaker's TwinPath driver killed (SIGKILL)

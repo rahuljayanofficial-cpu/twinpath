@@ -11,6 +11,7 @@
 #            down and back. Nothing may be lost while one network is up.
 #   restart  the breaker's TwinPath driver is killed (SIGKILL); its supervisor starts it again,
 #            and the breaker holds its safe default meanwhile.
+#   demo     for the video: the same faults spaced out (the switch keeps its links up), then the driver killed.
 # Needs the VM from vm.sh (which also runs the switches) and the binaries from make.
 # Logs go to evidence/m2/<run>/, with a copy of the status view's JSON at each step.
 set -euo pipefail
@@ -102,6 +103,22 @@ run_faults() {
     sleep 2;  snap both_down
     sleep 2;  link na1 on na2 on nb1 on nb2 on;     note "both networks back"
     sleep 3;  snap after
+    finish
+}
+
+run_demo() {
+    begin demo
+    start_nodes 160
+    note "demo: traffic started"
+    sleep 45; link na2 off;                         note "demo: LAN A cable cut"
+    sleep 14; link na2 on;                          note "demo: LAN A cable restored"
+    sleep 10; link nb2 off;                         note "demo: LAN B cable cut"
+    sleep 12; link nb2 on;                          note "demo: LAN B cable restored"
+    sleep 10; sw A off;                             note "demo: switch A reboots (links stay up, nothing forwarded)"
+    sleep 14; sw A on;                              note "demo: switch A forwarding again"
+    sleep 10; link na1 off na2 off nb1 off nb2 off; note "demo: both networks down"
+    sleep 12; link na1 on na2 on nb1 on nb2 on;     note "demo: both networks back"
+    sleep 10; g "kill -KILL \$(cat /tmp/tp/twinpath_breaker.pid)"; note "demo: the breaker's TwinPath driver killed (SIGKILL)"
     finish
 }
 

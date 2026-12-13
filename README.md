@@ -44,6 +44,11 @@ Totals for the fault run:
 
 **The smoke run** (`evidence/m2/smoke/`): 2,000 sent, 2,000 delivered. It also took the status-view pictures.
 
+**The filmed run** (`evidence/video/demo/`, `scripts/m2_test.sh demo`): the run in the video. 160 s of traffic, the same faults spaced out, both networks held down for 12 s, then the breaker's TwinPath driver killed with SIGKILL.
+- 16,000 messages issued, and the breaker acted on 14,869.
+- **0 lost while a network was up**, and 0 duplicates.
+- 1,099 were refused at the sender while both networks were down, and 32 missed while the driver was away.
+
 Unit tests of the PRP core on the target: `PASSED: 30 of 30 passed` (`evidence/m2/test_prp.log`). No timings of QNX itself are claimed. The emulator (QEMU TCG) is slow and uneven, so the runs report counts.
 
 ## How it is built
@@ -83,6 +88,14 @@ All of it runs on QNX 8.0 (x86_64, in QEMU), built with `qcc` from SDP 8.0. The 
 - **Processes**: `apps/tpsup.c` starts the driver with `posix_spawnp()` and waits with `waitpid()`. Log line: `[tpsup ...] ./twinpath pid N killed by SIGKILL: starting it again in 200 ms` (`evidence/m2/restart/twinpath_breaker.log`). The image has no SLM running, so TwinPath brings its own supervisor.
 - **Shared memory**: the breaker publishes its state with `shm_open()` and `mmap()` under a sequence lock; `tpview` maps it read-only.
 - **Clock**: `ClockCycles()` seeds the first sequence number.
+
+**In the video** (1:52, filmed live on the QNX target during `scripts/m2_test.sh demo`; its logs are in `evidence/video/demo/`):
+- 0:00: the status view, served by `tpview` from the target, with both networks carrying traffic.
+- 0:37: network A's cable is cut. TwinPath names it (`50 frames in a row arrived only on LAN B, none here for 499 ms`), and every message still arrives over network B.
+- 0:50: network B's cable is cut. Network B is named, and nothing is lost.
+- 1:00: switch A stops forwarding with its links still up. TwinPath names network A from the frames that stop arriving.
+- 1:08: both networks are down. The breaker shows `SAFE DEFAULT · ALARM`, and at 1:16 the networks return and the alarm clears.
+- 1:35: the breaker's TwinPath driver is killed. The breaker goes safe at once, and `tpsup` starts the driver again.
 
 ## PRP (IEC 62439-3): what is implemented
 
@@ -141,6 +154,7 @@ If both nodes run on one target, like in the test VM, start `tpview` there with 
 
 **The test VM** (Windows host with Git Bash, QEMU 11, the QNX 8.0 x86_64 image from `mkqnximage`):
 - `scripts/m2_all.sh` boots the VM, runs `scripts/m2_test.sh` (`smoke`, `faults`, `restart`) and stops the VM.
+- `scripts/m2_test.sh demo` is the run filmed for the video. With the page open at `http://127.0.0.1:4190/`, the status view shows each fault as it happens.
 - The VM has five virtio NICs: `vtnet0` for ssh (host port 9190) and the status view (host port 4190 to guest 8080); `vtnet1` and `vtnet2` for node "relay"; `vtnet3` and `vtnet4` for node "breaker".
 - LAN A and LAN B are two separate QEMU `dgram` (UDP) networks, each through its own switch in `scripts/switch.py`. `vm.sh start` starts the switches; nothing flows between the nodes unless they run.
 - Cables are cut with QMP `set_link` (port 9191). Switches are turned off and on with `switch.py ctl`.

@@ -41,12 +41,13 @@
   .events .hot { color: var(--warn); }
   .alarm { animation: blink 1s steps(2, start) infinite; }
   @keyframes blink { 50% { opacity: .45; } }
+  @media (min-width: 1800px) { body { zoom: 1.5; } }   /* a 1920x1080 screen or recording */
 </style>
 </head>
 <body>
 <header>
   <h1>TwinPath</h1>
-  <span class="sub">trip channel from the protection relay to the breaker, over two independent networks &middot; QNX 8.0</span>
+  <span class="sub">on QNX 8.0 &middot; two independent networks</span>
   <span class="clock" id="clock">connecting&hellip;</span>
 </header>
 <main>
