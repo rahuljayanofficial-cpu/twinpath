@@ -6,7 +6,7 @@ In a substation or a factory, a protection relay sends trip commands to a circui
 
 TwinPath is that driver for QNX 8.0, written on the resource-manager framework. An application writes a frame to `/dev/twinpath/<name>`. TwinPath sends it on LAN A and LAN B with the same sequence number in a PRP trailer. The TwinPath at the other end delivers the first copy once and drops its twin. When one network fails nothing is lost, and TwinPath names the broken network, so it can be repaired before the other one fails too. When both fail, the controller behind it falls back to its safe default and raises an alarm. If the driver itself dies, its supervisor starts it again, and the controller is safe meanwhile.
 
-![The status view during the fault run](evidence/m2/faults_view.png)
+![The status view, served by tpview from the QNX target, while network A's cable is cut](evidence/m2/smoke/view_lan_a_cut.png)
 
 ## What happens when something fails
 
@@ -16,14 +16,35 @@ TwinPath is that driver for QNX 8.0, written on the resource-manager framework. 
 | A switch reboots or dies with its links still up | The same: TwinPath does not need a link-down event. It notices the frames that stop arriving. |
 | Both networks down | If the sender's own links are down, TwinPath refuses its frames (`write()` returns `EIO`), so the relay knows. The breaker gets no message within the allowed age (500 ms), takes its safe default (the breaker is left to local protection) and raises an alarm. It counts every message that never arrived. |
 | A duplicate, a late frame, an old frame | Delivered once, never twice. A late first copy is still delivered (the breaker ignores messages older than its newest). A frame older than the 4096-number window is dropped as stale. |
-| The sender restarts | It stays silent 500 ms (NodeRebootInterval) and starts its sequence counter somewhere new. Receivers forget a silent node after 400 ms (EntryForgetTime). |
+| The sender restarts | It stays silent 500 ms (NodeRebootInterval) and starts its sequence counter somewhere new. Receivers forget a node that was silent for 400 ms (EntryForgetTime), unless its next frame continues its old numbers: then the receiver was the one that stalled, and a late twin is still dropped. |
 | The TwinPath driver dies | Its supervisor `tpsup` starts it again. The breaker's blocked `read()` fails at once, so the breaker goes safe at once, opens the device again until the new driver answers, then carries on. |
 
 ## Results (QEMU, QNX 8.0 x86_64; our own counts, from `evidence/m2/`)
 
-RESULTS_TABLE
+**The fault run** (`evidence/m2/faults/`): 110 s of traffic, one message every 10 ms, five faults in a row.
 
-Unit tests of the PRP core on the target: `PASSED: 27 of 27 passed` (`evidence/m1/test_prp.log`). No timings of QNX itself are claimed. The emulator (QEMU TCG) is slow and uneven, so the runs report counts.
+| Fault | What happened (log lines from the target) | Lost |
+|---|---|---|
+| LAN A: the breaker's cable cut, then restored | The breaker's TwinPath: `LAN A (vtnet3) DOWN: 50 frames in a row arrived only on LAN B, none here for 500 ms`, then `UP`. The relay's TwinPath: `LAN A (vtnet1) DOWN: no PRP frame for 2500 ms`, then `UP`. | 0 |
+| LAN B: the breaker's cable cut, then restored | The same for LAN B. | 0 |
+| Switch A reboots: ports dark, then links up but nothing forwarded | LAN A named DOWN by both nodes, and UP again once switch A forwards. | 0 |
+| Both networks down (all four cables cut), then back | The relay's TwinPath refused 290 messages (`EIO`). The breaker: `SAFE DEFAULT: no message for 500 ms (allowed age) on either network; breaker left to local protection, ALARM raised`, then `LINK RESTORED`, then `GAP: 291 message(s) never arrived ... while both networks were down`. One of those arrived late, so 290 were lost. | 290, all refused at the sender |
+
+Totals for the fault run:
+- **Messages:** the relay sent 11,000 messages and TwinPath took 10,710. The breaker acted on 10,709 and got the last one late. It ignored that one, because it was older than its newest.
+- **Duplicates and loss:** no duplicates were delivered, and **0 messages were lost while a network was up**.
+- **Twins:** the breaker's TwinPath dropped 6,920 twins.
+- **Trips:** 26 of 27 trips were carried out. The 27th was sent while both networks were down.
+- **Status view:** a copy of its JSON at each step (`view_*.json`) shows the network that was cut named as broken on both sides, and the breaker in its safe default only while both were down.
+
+**The restart run** (`evidence/m2/restart/`): 30 s of traffic, and the breaker's TwinPath driver is killed with SIGKILL.
+- `tpsup`: `./twinpath pid ... killed by SIGKILL: starting it again in 200 ms`, then `started again ... (restart 1)`.
+- The breaker: `SAFE DEFAULT: TwinPath driver gone (read: No such process)`, then `TwinPath driver back`, then `LINK RESTORED`, then `GAP: 26 message(s) never arrived ... while the driver was away`.
+- Counts: 3,000 sent, 2,974 acted on, 26 missed while the driver was away, 0 duplicates, and 0 lost with the link OK.
+
+**The smoke run** (`evidence/m2/smoke/`): 2,000 sent, 2,000 delivered. It also took the status-view pictures.
+
+Unit tests of the PRP core on the target: `PASSED: 30 of 30 passed` (`evidence/m2/test_prp.log`). No timings of QNX itself are claimed. The emulator (QEMU TCG) is slow and uneven, so the runs report counts.
 
 ## How it is built
 
@@ -44,7 +65,7 @@ breaker app ◀──read()── /dev/twinpath/breaker ◀── twinpath (node
 | `apps/tpsup.c` | The supervisor: starts a driver, starts it again when it dies. |
 | `apps/tpview.c`, `web/status.html` | The status view: both networks' health, the network named as broken, the breaker's state. |
 | `apps/trip.h`, `apps/view.h` | The trip-channel message; the breaker's shared-memory state. |
-| `tests/test_prp.c` | 27 tests of the PRP core. |
+| `tests/test_prp.c` | 30 tests of the PRP core. |
 | `scripts/` | `vm.sh` (the QEMU VM), `switch.py` (the two network switches), `qmp.py` (cutting cables), `m1_test.sh`, `m2_test.sh`, `m2_all.sh` (the runs). |
 
 ## Evidence of QNX use
@@ -56,7 +77,7 @@ All of it runs on QNX 8.0 (x86_64, in QEMU), built with `qcc` from SDP 8.0. The 
   - `io_read()` blocks a reader by returning `_RESMGR_NOREPLY`. The receive thread answers it with `MsgReply()` when the next first copy arrives (`deliver()`).
   - `io_write()` takes the frame with `resmgr_msgget()` and `_IO_SET_WRITE_NBYTES()`, and returns `EIO` when neither LAN took it.
   - `io_unblock()` ends a blocked read with `MsgError(EINTR)`.
-  - When the driver process dies, the kernel fails the breaker's blocked `read()`. That is how `apps/breaker.c` knows at once (`SAFE DEFAULT: TwinPath driver gone (read: ...)` in `evidence/m2/restart/breaker.log`).
+  - When the driver process dies, the kernel fails the breaker's blocked `read()`. That is how `apps/breaker.c` knows at once (`SAFE DEFAULT: TwinPath driver gone (read: No such process)` in `evidence/m2/restart/breaker.log`: the read fails with `ESRCH`).
 - **Priorities**: receive threads at `SCHED_FIFO` 40 (`start_thread()`), the breaker at 30 and its watchdog at 31, the relay at 30. The status view runs at normal priority, below all of them, so serving the page never preempts the drivers or the breaker.
 - **io-sock BPF** (`bpf_open()`): `/dev/bpf` with `BIOCSETIF`, `BIOCSETF` (a filter program for the two EtherTypes; io-sock's BPF delivered nothing without one), `BIOCIMMEDIATE`, `BIOCSRTIMEOUT`, `BIOCPROMISC`, `BIOCSHDRCMPLT`. Each LAN has one descriptor for receiving and another for sending, so a blocked read never holds up a write.
 - **Processes**: `apps/tpsup.c` starts the driver with `posix_spawnp()` and waits with `waitpid()`. Log line: `[tpsup ...] ./twinpath pid N killed by SIGKILL: starting it again in 200 ms` (`evidence/m2/restart/twinpath_breaker.log`). The image has no SLM running, so TwinPath brings its own supervisor.
@@ -72,7 +93,7 @@ Implemented:
   - a trailer is accepted only when both the suffix and the LSDU size match.
 - **Sending**: one sequence number per frame, and the same frame with the same source MAC on both LANs (`send_both()`).
 - **Duplicate discard**: a window of 4096 sequence numbers per sending node (`prp_window_check()`). The first copy is delivered and its twin dropped; late first copies are delivered; stale frames are dropped; the 16-bit wrap is handled.
-- **EntryForgetTime** (400 ms): a node silent that long has its window reset.
+- **EntryForgetTime** (400 ms): a node silent that long has its window reset (`prp_window_forget()`). The window is kept if the node's next frame is within 256 of its old numbers, because a stalled receiver must not let a twin through.
 - **NodeRebootInterval** (500 ms): the driver stays silent that long after it starts.
 - **Supervision frames**, built by `prp_build_supervision()` and read by `prp_parse_supervision()`:
   - sent to 01-15-4E-00-01-00 with EtherType 0x88FB, carrying SupPath/Version, SupSequenceNumber, TLV type 20 with the node's MAC, and TLV0;

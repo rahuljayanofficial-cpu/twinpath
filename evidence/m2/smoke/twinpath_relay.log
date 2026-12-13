@@ -1,0 +1,151 @@
+[tpsup 17:55:43.833] ./twinpath started, pid 847896
+[    0.535] twinpath/relay: serving /dev/twinpath/relay: LAN A=vtnet1 LAN B=vtnet2, node 52:54:00:50:00:01, EtherType 0x88B5
+[    0.543] twinpath/relay: PRP node 52:54:00:50:00:02 joined
+[    1.566] twinpath/relay: status
+twinpath relay  t=1.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=2 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=2 san=0 other=0 tx=2 txerr=0 missing_twins=0 down_events=0 bpf_reads=11 bpf_frames=4
+LAN B (vtnet2) UP   rx=2 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=2 san=0 other=0 tx=2 txerr=0 missing_twins=0 down_events=0 bpf_reads=11 bpf_frames=4
+
+[    2.581] twinpath/relay: status
+twinpath relay  t=2.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=3 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=3 san=0 other=0 tx=3 txerr=0 missing_twins=0 down_events=0 bpf_reads=22 bpf_frames=6
+LAN B (vtnet2) UP   rx=3 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=3 san=0 other=0 tx=3 txerr=0 missing_twins=0 down_events=0 bpf_reads=22 bpf_frames=6
+
+[    3.604] twinpath/relay: status
+twinpath relay  t=3.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=4 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=4 san=0 other=0 tx=4 txerr=0 missing_twins=0 down_events=0 bpf_reads=33 bpf_frames=8
+LAN B (vtnet2) UP   rx=4 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=4 san=0 other=0 tx=4 txerr=0 missing_twins=0 down_events=0 bpf_reads=33 bpf_frames=8
+
+[    4.624] twinpath/relay: status
+twinpath relay  t=4.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=5 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=5 san=0 other=0 tx=60 txerr=0 missing_twins=0 down_events=0 bpf_reads=94 bpf_frames=65
+LAN B (vtnet2) UP   rx=5 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=5 san=0 other=0 tx=60 txerr=0 missing_twins=0 down_events=0 bpf_reads=94 bpf_frames=65
+
+[    5.644] twinpath/relay: status
+twinpath relay  t=5.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=6 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=6 san=0 other=0 tx=163 txerr=0 missing_twins=0 down_events=0 bpf_reads=198 bpf_frames=169
+LAN B (vtnet2) UP   rx=6 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=6 san=0 other=0 tx=163 txerr=0 missing_twins=0 down_events=0 bpf_reads=197 bpf_frames=169
+
+[    6.561] twinpath/relay: status
+twinpath relay  t=6.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=7 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=7 san=0 other=0 tx=256 txerr=0 missing_twins=0 down_events=0 bpf_reads=292 bpf_frames=263
+LAN B (vtnet2) UP   rx=7 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=7 san=0 other=0 tx=256 txerr=0 missing_twins=0 down_events=0 bpf_reads=291 bpf_frames=263
+
+[    7.579] twinpath/relay: status
+twinpath relay  t=7.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=8 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=8 san=0 other=0 tx=359 txerr=0 missing_twins=0 down_events=0 bpf_reads=396 bpf_frames=367
+LAN B (vtnet2) UP   rx=8 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=8 san=0 other=0 tx=359 txerr=0 missing_twins=0 down_events=0 bpf_reads=394 bpf_frames=366
+
+[    8.597] twinpath/relay: status
+twinpath relay  t=8.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=9 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=9 san=0 other=0 tx=461 txerr=0 missing_twins=0 down_events=0 bpf_reads=499 bpf_frames=470
+LAN B (vtnet2) UP   rx=9 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=9 san=0 other=0 tx=461 txerr=0 missing_twins=0 down_events=0 bpf_reads=498 bpf_frames=470
+
+[    9.617] twinpath/relay: status
+twinpath relay  t=9.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=10 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=10 san=0 other=0 tx=564 txerr=0 missing_twins=0 down_events=0 bpf_reads=603 bpf_frames=574
+LAN B (vtnet2) UP   rx=10 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=10 san=0 other=0 tx=564 txerr=0 missing_twins=0 down_events=0 bpf_reads=602 bpf_frames=574
+
+[   10.634] twinpath/relay: status
+twinpath relay  t=10.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=11 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=11 san=0 other=0 tx=667 txerr=0 missing_twins=0 down_events=0 bpf_reads=707 bpf_frames=678
+LAN B (vtnet2) UP   rx=11 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=11 san=0 other=0 tx=667 txerr=0 missing_twins=0 down_events=0 bpf_reads=706 bpf_frames=678
+
+[   11.553] twinpath/relay: status
+twinpath relay  t=11.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=12 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=12 san=0 other=0 tx=760 txerr=0 missing_twins=0 down_events=0 bpf_reads=801 bpf_frames=772
+LAN B (vtnet2) UP   rx=12 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=12 san=0 other=0 tx=760 txerr=0 missing_twins=0 down_events=0 bpf_reads=800 bpf_frames=772
+
+[   12.569] twinpath/relay: status
+twinpath relay  t=12.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=13 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=13 san=0 other=0 tx=863 txerr=0 missing_twins=0 down_events=0 bpf_reads=905 bpf_frames=876
+LAN B (vtnet2) UP   rx=13 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=13 san=0 other=0 tx=863 txerr=0 missing_twins=0 down_events=0 bpf_reads=903 bpf_frames=875
+
+[   13.585] twinpath/relay: status
+twinpath relay  t=13.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=14 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=14 san=0 other=0 tx=965 txerr=0 missing_twins=0 down_events=0 bpf_reads=1007 bpf_frames=979
+LAN B (vtnet2) UP   rx=14 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=14 san=0 other=0 tx=965 txerr=0 missing_twins=0 down_events=0 bpf_reads=1006 bpf_frames=979
+
+[   14.606] twinpath/relay: status
+twinpath relay  t=14.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=15 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=15 san=0 other=0 tx=1068 txerr=0 missing_twins=0 down_events=0 bpf_reads=1111 bpf_frames=1083
+LAN B (vtnet2) UP   rx=15 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=15 san=0 other=0 tx=1068 txerr=0 missing_twins=0 down_events=0 bpf_reads=1110 bpf_frames=1083
+
+[   15.622] twinpath/relay: status
+twinpath relay  t=15.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=15 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=15 san=0 other=0 tx=1171 txerr=0 missing_twins=0 down_events=0 bpf_reads=1214 bpf_frames=1186
+LAN B (vtnet2) UP   rx=16 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=16 san=0 other=0 tx=1171 txerr=0 missing_twins=0 down_events=0 bpf_reads=1214 bpf_frames=1187
+
+[   16.438] twinpath/relay: LAN A (vtnet1) DOWN: no PRP frame for 2500 ms
+[   16.642] twinpath/relay: status
+twinpath relay  t=16.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) DOWN rx=15 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=15 san=0 other=0 tx=1274 txerr=0 missing_twins=0 down_events=1 bpf_reads=1317 bpf_frames=1289
+LAN B (vtnet2) UP   rx=17 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=17 san=0 other=0 tx=1274 txerr=0 missing_twins=0 down_events=0 bpf_reads=1318 bpf_frames=1291
+
+[   17.561] twinpath/relay: status
+twinpath relay  t=17.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) DOWN rx=15 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=15 san=0 other=0 tx=1367 txerr=0 missing_twins=0 down_events=1 bpf_reads=1410 bpf_frames=1382
+LAN B (vtnet2) UP   rx=18 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=18 san=0 other=0 tx=1367 txerr=0 missing_twins=0 down_events=0 bpf_reads=1412 bpf_frames=1385
+
+[   18.578] twinpath/relay: status
+twinpath relay  t=18.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) DOWN rx=15 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=15 san=0 other=0 tx=1469 txerr=0 missing_twins=0 down_events=1 bpf_reads=1512 bpf_frames=1484
+LAN B (vtnet2) UP   rx=19 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=19 san=0 other=0 tx=1469 txerr=0 missing_twins=0 down_events=0 bpf_reads=1515 bpf_frames=1488
+
+[   19.594] twinpath/relay: status
+twinpath relay  t=19.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) DOWN rx=15 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=15 san=0 other=0 tx=1572 txerr=0 missing_twins=0 down_events=1 bpf_reads=1615 bpf_frames=1587
+LAN B (vtnet2) UP   rx=20 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=20 san=0 other=0 tx=1572 txerr=0 missing_twins=0 down_events=0 bpf_reads=1619 bpf_frames=1592
+
+[   20.145] twinpath/relay: LAN A (vtnet1) UP: PRP frames arriving again
+[   20.613] twinpath/relay: status
+twinpath relay  t=20.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=21 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=21 san=0 other=0 tx=1675 txerr=0 missing_twins=0 down_events=1 bpf_reads=1720 bpf_frames=1696
+LAN B (vtnet2) UP   rx=21 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=21 san=0 other=0 tx=1675 txerr=0 missing_twins=0 down_events=0 bpf_reads=1723 bpf_frames=1696
+
+[   21.631] twinpath/relay: status
+twinpath relay  t=21.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=22 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=22 san=0 other=0 tx=1778 txerr=0 missing_twins=0 down_events=1 bpf_reads=1824 bpf_frames=1800
+LAN B (vtnet2) UP   rx=22 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=22 san=0 other=0 tx=1778 txerr=0 missing_twins=0 down_events=0 bpf_reads=1827 bpf_frames=1800
+
+[   22.551] twinpath/relay: status
+twinpath relay  t=22.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=23 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=23 san=0 other=0 tx=1871 txerr=0 missing_twins=0 down_events=1 bpf_reads=1918 bpf_frames=1894
+LAN B (vtnet2) UP   rx=23 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=23 san=0 other=0 tx=1871 txerr=0 missing_twins=0 down_events=0 bpf_reads=1920 bpf_frames=1894
+
+[   23.569] twinpath/relay: status
+twinpath relay  t=23.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=24 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=24 san=0 other=0 tx=1974 txerr=0 missing_twins=0 down_events=1 bpf_reads=2022 bpf_frames=1998
+LAN B (vtnet2) UP   rx=24 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=24 san=0 other=0 tx=1974 txerr=0 missing_twins=0 down_events=0 bpf_reads=2024 bpf_frames=1998
+
+[   24.591] twinpath/relay: status
+twinpath relay  t=24.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=25 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=25 san=0 other=0 tx=2028 txerr=0 missing_twins=0 down_events=1 bpf_reads=2081 bpf_frames=2053
+LAN B (vtnet2) UP   rx=25 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=25 san=0 other=0 tx=2028 txerr=0 missing_twins=0 down_events=0 bpf_reads=2083 bpf_frames=2053
+
+[   25.613] twinpath/relay: status
+twinpath relay  t=25.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=26 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=26 san=0 other=0 tx=2029 txerr=0 missing_twins=0 down_events=1 bpf_reads=2092 bpf_frames=2055
+LAN B (vtnet2) UP   rx=26 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=26 san=0 other=0 tx=2029 txerr=0 missing_twins=0 down_events=0 bpf_reads=2094 bpf_frames=2055
+
+[   26.631] twinpath/relay: status
+twinpath relay  t=26.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=27 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=27 san=0 other=0 tx=2030 txerr=0 missing_twins=0 down_events=1 bpf_reads=2103 bpf_frames=2057
+LAN B (vtnet2) UP   rx=27 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=27 san=0 other=0 tx=2030 txerr=0 missing_twins=0 down_events=0 bpf_reads=2105 bpf_frames=2057
+
+[   27.551] twinpath/relay: status
+twinpath relay  t=27.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=28 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=28 san=0 other=0 tx=2031 txerr=0 missing_twins=0 down_events=1 bpf_reads=2113 bpf_frames=2059
+LAN B (vtnet2) UP   rx=28 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=28 san=0 other=0 tx=2031 txerr=0 missing_twins=0 down_events=0 bpf_reads=2115 bpf_frames=2059
+
+[   28.569] twinpath/relay: status
+twinpath relay  t=28.6s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=29 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=29 san=0 other=0 tx=2032 txerr=0 missing_twins=0 down_events=1 bpf_reads=2124 bpf_frames=2061
+LAN B (vtnet2) UP   rx=29 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=29 san=0 other=0 tx=2032 txerr=0 missing_twins=0 down_events=0 bpf_reads=2126 bpf_frames=2061
+
+[   29.383] twinpath/relay: FINAL
+twinpath relay  t=29.4s  node 52:54:00:50:00:01  delivered=0 queue_drop=0
+LAN A (vtnet1) UP   rx=30 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=30 san=0 other=0 tx=2033 txerr=0 missing_twins=0 down_events=1 bpf_reads=2133 bpf_frames=2063
+LAN B (vtnet2) UP   rx=30 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=30 san=0 other=0 tx=2033 txerr=0 missing_twins=0 down_events=0 bpf_reads=2135 bpf_frames=2063
+
+[tpsup 17:56:13.264] ./twinpath stopped on request (exited with status 0)

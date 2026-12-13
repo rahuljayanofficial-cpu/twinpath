@@ -1,0 +1,10 @@
+[guest 17:56:22] HOST: traffic started, both networks up
+[guest 17:56:33] HOST: LAN A: the cable to the breaker is cut
+[guest 17:56:46] HOST: LAN A: cable restored
+[guest 17:56:58] HOST: LAN B: the cable to the breaker is cut
+[guest 17:57:11] HOST: LAN B: cable restored
+[guest 17:57:23] HOST: switch A reboots: its ports go dark
+[guest 17:57:27] HOST: switch A booting: links up, nothing forwarded yet
+[guest 17:57:33] HOST: switch A forwarding again
+[guest 17:57:45] HOST: both networks down: all four cables cut
+[guest 17:57:50] HOST: both networks back

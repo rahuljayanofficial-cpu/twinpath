@@ -1,0 +1,5 @@
+[switch 23:25:25] switch B: 9194<->9195 through 9197, control on 9199
+[switch 23:25:44] switch B ON: forwarding (forwarded=17 dropped_while_off=0 send_errors=0)
+[switch 23:26:17] switch B ON: forwarding (forwarded=2091 dropped_while_off=0 send_errors=0)
+[switch 23:28:21] switch B ON: forwarding (forwarded=13089 dropped_while_off=0 send_errors=0)
+[switch 23:29:05] switch B stopping (forwarded=16175 dropped_while_off=0 send_errors=0)

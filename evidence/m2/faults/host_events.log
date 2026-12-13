@@ -1,0 +1,10 @@
+[host 23:26:22] traffic started, both networks up
+[host 23:26:33] LAN A: the cable to the breaker is cut
+[host 23:26:47] LAN A: cable restored
+[host 23:26:58] LAN B: the cable to the breaker is cut
+[host 23:27:11] LAN B: cable restored
+[host 23:27:23] switch A reboots: its ports go dark
+[host 23:27:27] switch A booting: links up, nothing forwarded yet
+[host 23:27:33] switch A forwarding again
+[host 23:27:45] both networks down: all four cables cut
+[host 23:27:50] both networks back

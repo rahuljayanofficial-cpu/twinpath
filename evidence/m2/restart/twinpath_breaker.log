@@ -1,0 +1,204 @@
+[tpsup 17:58:21.081] ./twinpath started, pid 5500953
+[    0.523] twinpath/breaker: serving /dev/twinpath/breaker: LAN A=vtnet3 LAN B=vtnet4, node 52:54:00:50:00:02, EtherType 0x88B5
+[    0.531] twinpath/breaker: PRP node 52:54:00:50:00:01 joined
+[    1.551] twinpath/breaker: status
+twinpath breaker  t=1.6s  node 52:54:00:50:00:02  delivered=0 queue_drop=0
+LAN A (vtnet3) UP   rx=2 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=2 san=0 other=0 tx=2 txerr=0 missing_twins=0 down_events=0 bpf_reads=11 bpf_frames=4
+LAN B (vtnet4) UP   rx=2 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=2 san=0 other=0 tx=2 txerr=0 missing_twins=0 down_events=0 bpf_reads=11 bpf_frames=4
+
+[    2.568] twinpath/breaker: status
+twinpath breaker  t=2.6s  node 52:54:00:50:00:02  delivered=0 queue_drop=0
+LAN A (vtnet3) UP   rx=3 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=3 san=0 other=0 tx=3 txerr=0 missing_twins=0 down_events=0 bpf_reads=22 bpf_frames=6
+LAN B (vtnet4) UP   rx=3 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=3 san=0 other=0 tx=3 txerr=0 missing_twins=0 down_events=0 bpf_reads=21 bpf_frames=6
+
+[    3.588] twinpath/breaker: status
+twinpath breaker  t=3.6s  node 52:54:00:50:00:02  delivered=0 queue_drop=0
+LAN A (vtnet3) UP   rx=4 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=4 san=0 other=0 tx=4 txerr=0 missing_twins=0 down_events=0 bpf_reads=33 bpf_frames=8
+LAN B (vtnet4) UP   rx=4 first=0 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=4 san=0 other=0 tx=4 txerr=0 missing_twins=0 down_events=0 bpf_reads=32 bpf_frames=8
+
+[    4.611] twinpath/breaker: status
+twinpath breaker  t=4.6s  node 52:54:00:50:00:02  delivered=50 queue_drop=0
+LAN A (vtnet3) UP   rx=55 first=50 late=0 dup=0 stale=0 resync=0 wronglan=0 sup=5 san=0 other=0 tx=5 txerr=0 missing_twins=0 down_events=0 bpf_reads=89 bpf_frames=60
+LAN B (vtnet4) UP   rx=55 first=0 late=0 dup=50 stale=0 resync=0 wronglan=0 sup=5 san=0 other=0 tx=5 txerr=0 missing_twins=0 down_events=0 bpf_reads=88 bpf_frames=60
+
+[    5.628] twinpath/breaker: status
+twinpath breaker  t=5.6s  node 52:54:00:50:00:02  delivered=152 queue_drop=0
+LAN A (vtnet3) UP   rx=158 first=147 late=0 dup=5 stale=0 resync=0 wronglan=0 sup=6 san=0 other=0 tx=6 txerr=0 missing_twins=0 down_events=0 bpf_reads=192 bpf_frames=164
+LAN B (vtnet4) UP   rx=158 first=5 late=0 dup=147 stale=0 resync=0 wronglan=0 sup=6 san=0 other=0 tx=6 txerr=0 missing_twins=0 down_events=0 bpf_reads=191 bpf_frames=164
+
+[    6.546] twinpath/breaker: status
+twinpath breaker  t=6.5s  node 52:54:00:50:00:02  delivered=244 queue_drop=0
+LAN A (vtnet3) UP   rx=251 first=233 late=0 dup=11 stale=0 resync=0 wronglan=0 sup=7 san=0 other=0 tx=7 txerr=0 missing_twins=0 down_events=0 bpf_reads=286 bpf_frames=258
+LAN B (vtnet4) UP   rx=250 first=11 late=0 dup=232 stale=0 resync=0 wronglan=0 sup=7 san=0 other=0 tx=7 txerr=0 missing_twins=1 down_events=0 bpf_reads=284 bpf_frames=257
+
+[    7.562] twinpath/breaker: status
+twinpath breaker  t=7.6s  node 52:54:00:50:00:02  delivered=345 queue_drop=0
+LAN A (vtnet3) UP   rx=353 first=327 late=0 dup=18 stale=0 resync=0 wronglan=0 sup=8 san=0 other=0 tx=8 txerr=0 missing_twins=0 down_events=0 bpf_reads=389 bpf_frames=361
+LAN B (vtnet4) UP   rx=353 first=18 late=0 dup=327 stale=0 resync=0 wronglan=0 sup=8 san=0 other=0 tx=8 txerr=0 missing_twins=0 down_events=0 bpf_reads=388 bpf_frames=361
+
+[    8.577] twinpath/breaker: status
+twinpath breaker  t=8.6s  node 52:54:00:50:00:02  delivered=447 queue_drop=0
+LAN A (vtnet3) UP   rx=456 first=422 late=0 dup=25 stale=0 resync=0 wronglan=0 sup=9 san=0 other=0 tx=9 txerr=0 missing_twins=0 down_events=0 bpf_reads=493 bpf_frames=465
+LAN B (vtnet4) UP   rx=456 first=25 late=0 dup=422 stale=0 resync=0 wronglan=0 sup=9 san=0 other=0 tx=9 txerr=0 missing_twins=0 down_events=0 bpf_reads=492 bpf_frames=465
+
+[    9.595] twinpath/breaker: status
+twinpath breaker  t=9.6s  node 52:54:00:50:00:02  delivered=548 queue_drop=0
+LAN A (vtnet3) UP   rx=558 first=516 late=0 dup=32 stale=0 resync=0 wronglan=0 sup=10 san=0 other=0 tx=10 txerr=0 missing_twins=0 down_events=0 bpf_reads=596 bpf_frames=568
+LAN B (vtnet4) UP   rx=558 first=32 late=0 dup=516 stale=0 resync=0 wronglan=0 sup=10 san=0 other=0 tx=10 txerr=0 missing_twins=0 down_events=0 bpf_reads=595 bpf_frames=568
+
+[   10.610] twinpath/breaker: status
+twinpath breaker  t=10.6s  node 52:54:00:50:00:02  delivered=650 queue_drop=0
+LAN A (vtnet3) UP   rx=661 first=613 late=0 dup=37 stale=0 resync=0 wronglan=0 sup=11 san=0 other=0 tx=11 txerr=0 missing_twins=0 down_events=0 bpf_reads=700 bpf_frames=672
+LAN B (vtnet4) UP   rx=661 first=37 late=0 dup=613 stale=0 resync=0 wronglan=0 sup=11 san=0 other=0 tx=11 txerr=0 missing_twins=0 down_events=0 bpf_reads=699 bpf_frames=672
+
+[   11.633] twinpath/breaker: status
+twinpath breaker  t=11.6s  node 52:54:00:50:00:02  delivered=752 queue_drop=0
+LAN A (vtnet3) UP   rx=764 first=707 late=0 dup=45 stale=0 resync=0 wronglan=0 sup=12 san=0 other=0 tx=12 txerr=0 missing_twins=0 down_events=0 bpf_reads=804 bpf_frames=776
+LAN B (vtnet4) UP   rx=764 first=45 late=0 dup=707 stale=0 resync=0 wronglan=0 sup=12 san=0 other=0 tx=12 txerr=0 missing_twins=0 down_events=0 bpf_reads=803 bpf_frames=776
+
+[   12.549] twinpath/breaker: status
+twinpath breaker  t=12.5s  node 52:54:00:50:00:02  delivered=844 queue_drop=0
+LAN A (vtnet3) UP   rx=857 first=792 late=0 dup=52 stale=0 resync=0 wronglan=0 sup=13 san=0 other=0 tx=13 txerr=0 missing_twins=0 down_events=0 bpf_reads=898 bpf_frames=870
+LAN B (vtnet4) UP   rx=857 first=52 late=0 dup=792 stale=0 resync=0 wronglan=0 sup=13 san=0 other=0 tx=13 txerr=0 missing_twins=0 down_events=0 bpf_reads=897 bpf_frames=870
+
+[   13.567] twinpath/breaker: status
+twinpath breaker  t=13.6s  node 52:54:00:50:00:02  delivered=946 queue_drop=0
+LAN A (vtnet3) UP   rx=960 first=880 late=0 dup=66 stale=0 resync=0 wronglan=0 sup=14 san=0 other=0 tx=14 txerr=0 missing_twins=0 down_events=0 bpf_reads=1001 bpf_frames=974
+LAN B (vtnet4) UP   rx=960 first=66 late=0 dup=880 stale=0 resync=0 wronglan=0 sup=14 san=0 other=0 tx=14 txerr=0 missing_twins=0 down_events=0 bpf_reads=1000 bpf_frames=974
+
+[   14.592] twinpath/breaker: status
+twinpath breaker  t=14.6s  node 52:54:00:50:00:02  delivered=1048 queue_drop=0
+LAN A (vtnet3) UP   rx=1063 first=971 late=0 dup=77 stale=0 resync=0 wronglan=0 sup=15 san=0 other=0 tx=15 txerr=0 missing_twins=0 down_events=0 bpf_reads=1105 bpf_frames=1078
+LAN B (vtnet4) UP   rx=1063 first=77 late=0 dup=971 stale=0 resync=0 wronglan=0 sup=15 san=0 other=0 tx=15 txerr=0 missing_twins=0 down_events=0 bpf_reads=1103 bpf_frames=1078
+
+[   15.609] twinpath/breaker: status
+twinpath breaker  t=15.6s  node 52:54:00:50:00:02  delivered=1150 queue_drop=0
+LAN A (vtnet3) UP   rx=1166 first=1065 late=0 dup=85 stale=0 resync=0 wronglan=0 sup=16 san=0 other=0 tx=16 txerr=0 missing_twins=0 down_events=0 bpf_reads=1209 bpf_frames=1182
+LAN B (vtnet4) UP   rx=1166 first=85 late=0 dup=1065 stale=0 resync=0 wronglan=0 sup=16 san=0 other=0 tx=16 txerr=0 missing_twins=0 down_events=0 bpf_reads=1207 bpf_frames=1182
+
+[tpsup 17:58:37.138] ./twinpath pid 5500953 killed by SIGKILL: starting it again in 200 ms
+[tpsup 17:58:37.354] ./twinpath started again, pid 5615635 (restart 1)
+[    0.025] twinpath/breaker: started again by its supervisor (restart 1); silent 500 ms before sending (NodeRebootInterval)
+[    0.530] twinpath/breaker: serving /dev/twinpath/breaker: LAN A=vtnet3 LAN B=vtnet4, node 52:54:00:50:00:02, EtherType 0x88B5
+[    0.535] twinpath/breaker: PRP node 52:54:00:50:00:01 joined
+[    1.554] twinpath/breaker: status
+twinpath breaker  t=1.6s  node 52:54:00:50:00:02  delivered=155 queue_drop=0
+LAN A (vtnet3) UP   rx=156 first=98 late=0 dup=57 stale=0 resync=0 wronglan=0 sup=1 san=0 other=0 tx=2 txerr=0 missing_twins=0 down_events=0 bpf_reads=104 bpf_frames=158
+LAN B (vtnet4) UP   rx=155 first=57 late=0 dup=97 stale=0 resync=0 wronglan=0 sup=1 san=0 other=0 tx=2 txerr=0 missing_twins=1 down_events=0 bpf_reads=105 bpf_frames=157
+
+[    2.574] twinpath/breaker: status
+twinpath breaker  t=2.6s  node 52:54:00:50:00:02  delivered=257 queue_drop=0
+LAN A (vtnet3) UP   rx=259 first=196 late=0 dup=61 stale=0 resync=0 wronglan=0 sup=2 san=0 other=0 tx=3 txerr=0 missing_twins=0 down_events=0 bpf_reads=208 bpf_frames=262
+LAN B (vtnet4) UP   rx=258 first=61 late=0 dup=195 stale=0 resync=0 wronglan=0 sup=2 san=0 other=0 tx=3 txerr=0 missing_twins=1 down_events=0 bpf_reads=208 bpf_frames=261
+
+[    3.593] twinpath/breaker: status
+twinpath breaker  t=3.6s  node 52:54:00:50:00:02  delivered=359 queue_drop=0
+LAN A (vtnet3) UP   rx=362 first=290 late=0 dup=69 stale=0 resync=0 wronglan=0 sup=3 san=0 other=0 tx=4 txerr=0 missing_twins=0 down_events=0 bpf_reads=312 bpf_frames=366
+LAN B (vtnet4) UP   rx=361 first=69 late=0 dup=289 stale=0 resync=0 wronglan=0 sup=3 san=0 other=0 tx=4 txerr=0 missing_twins=1 down_events=0 bpf_reads=312 bpf_frames=365
+
+[    4.614] twinpath/breaker: status
+twinpath breaker  t=4.6s  node 52:54:00:50:00:02  delivered=461 queue_drop=0
+LAN A (vtnet3) UP   rx=465 first=386 late=0 dup=75 stale=0 resync=0 wronglan=0 sup=4 san=0 other=0 tx=5 txerr=0 missing_twins=0 down_events=0 bpf_reads=416 bpf_frames=470
+LAN B (vtnet4) UP   rx=464 first=75 late=0 dup=385 stale=0 resync=0 wronglan=0 sup=4 san=0 other=0 tx=5 txerr=0 missing_twins=1 down_events=0 bpf_reads=416 bpf_frames=469
+
+[    5.631] twinpath/breaker: status
+twinpath breaker  t=5.6s  node 52:54:00:50:00:02  delivered=563 queue_drop=0
+LAN A (vtnet3) UP   rx=568 first=481 late=0 dup=82 stale=0 resync=0 wronglan=0 sup=5 san=0 other=0 tx=6 txerr=0 missing_twins=0 down_events=0 bpf_reads=518 bpf_frames=574
+LAN B (vtnet4) UP   rx=567 first=82 late=0 dup=480 stale=0 resync=0 wronglan=0 sup=5 san=0 other=0 tx=6 txerr=0 missing_twins=1 down_events=0 bpf_reads=519 bpf_frames=573
+
+[    6.546] twinpath/breaker: status
+twinpath breaker  t=6.5s  node 52:54:00:50:00:02  delivered=654 queue_drop=0
+LAN A (vtnet3) UP   rx=660 first=568 late=0 dup=86 stale=0 resync=0 wronglan=0 sup=6 san=0 other=0 tx=7 txerr=0 missing_twins=0 down_events=0 bpf_reads=611 bpf_frames=667
+LAN B (vtnet4) UP   rx=659 first=86 late=0 dup=567 stale=0 resync=0 wronglan=0 sup=6 san=0 other=0 tx=7 txerr=0 missing_twins=1 down_events=0 bpf_reads=612 bpf_frames=666
+
+[    7.562] twinpath/breaker: status
+twinpath breaker  t=7.6s  node 52:54:00:50:00:02  delivered=756 queue_drop=0
+LAN A (vtnet3) UP   rx=763 first=663 late=0 dup=93 stale=0 resync=0 wronglan=0 sup=7 san=0 other=0 tx=8 txerr=0 missing_twins=0 down_events=0 bpf_reads=714 bpf_frames=771
+LAN B (vtnet4) UP   rx=762 first=93 late=0 dup=662 stale=0 resync=0 wronglan=0 sup=7 san=0 other=0 tx=8 txerr=0 missing_twins=1 down_events=0 bpf_reads=715 bpf_frames=770
+
+[    8.579] twinpath/breaker: status
+twinpath breaker  t=8.6s  node 52:54:00:50:00:02  delivered=857 queue_drop=0
+LAN A (vtnet3) UP   rx=865 first=756 late=0 dup=101 stale=0 resync=0 wronglan=0 sup=8 san=0 other=0 tx=9 txerr=0 missing_twins=0 down_events=0 bpf_reads=817 bpf_frames=874
+LAN B (vtnet4) UP   rx=864 first=101 late=0 dup=755 stale=0 resync=0 wronglan=0 sup=8 san=0 other=0 tx=9 txerr=0 missing_twins=1 down_events=0 bpf_reads=818 bpf_frames=873
+
+[    9.598] twinpath/breaker: status
+twinpath breaker  t=9.6s  node 52:54:00:50:00:02  delivered=960 queue_drop=0
+LAN A (vtnet3) UP   rx=969 first=854 late=0 dup=106 stale=0 resync=0 wronglan=0 sup=9 san=0 other=0 tx=10 txerr=0 missing_twins=0 down_events=0 bpf_reads=922 bpf_frames=979
+LAN B (vtnet4) UP   rx=967 first=106 late=0 dup=852 stale=0 resync=0 wronglan=0 sup=9 san=0 other=0 tx=10 txerr=0 missing_twins=2 down_events=0 bpf_reads=922 bpf_frames=977
+
+[   10.614] twinpath/breaker: status
+twinpath breaker  t=10.6s  node 52:54:00:50:00:02  delivered=1061 queue_drop=0
+LAN A (vtnet3) UP   rx=1071 first=946 late=0 dup=115 stale=0 resync=0 wronglan=0 sup=10 san=0 other=0 tx=11 txerr=0 missing_twins=0 down_events=0 bpf_reads=1025 bpf_frames=1082
+LAN B (vtnet4) UP   rx=1070 first=115 late=0 dup=945 stale=0 resync=0 wronglan=0 sup=10 san=0 other=0 tx=11 txerr=0 missing_twins=1 down_events=0 bpf_reads=1026 bpf_frames=1081
+
+[   11.631] twinpath/breaker: status
+twinpath breaker  t=11.6s  node 52:54:00:50:00:02  delivered=1163 queue_drop=0
+LAN A (vtnet3) UP   rx=1174 first=1042 late=0 dup=121 stale=0 resync=0 wronglan=0 sup=11 san=0 other=0 tx=12 txerr=0 missing_twins=0 down_events=0 bpf_reads=1129 bpf_frames=1186
+LAN B (vtnet4) UP   rx=1173 first=121 late=0 dup=1041 stale=0 resync=0 wronglan=0 sup=11 san=0 other=0 tx=12 txerr=0 missing_twins=1 down_events=0 bpf_reads=1129 bpf_frames=1185
+
+[   12.549] twinpath/breaker: status
+twinpath breaker  t=12.5s  node 52:54:00:50:00:02  delivered=1254 queue_drop=0
+LAN A (vtnet3) UP   rx=1266 first=1129 late=0 dup=125 stale=0 resync=0 wronglan=0 sup=12 san=0 other=0 tx=13 txerr=0 missing_twins=0 down_events=0 bpf_reads=1222 bpf_frames=1279
+LAN B (vtnet4) UP   rx=1265 first=125 late=0 dup=1128 stale=0 resync=0 wronglan=0 sup=12 san=0 other=0 tx=13 txerr=0 missing_twins=1 down_events=0 bpf_reads=1222 bpf_frames=1278
+
+[   13.568] twinpath/breaker: status
+twinpath breaker  t=13.6s  node 52:54:00:50:00:02  delivered=1357 queue_drop=0
+LAN A (vtnet3) UP   rx=1370 first=1221 late=0 dup=136 stale=0 resync=0 wronglan=0 sup=13 san=0 other=0 tx=14 txerr=0 missing_twins=0 down_events=0 bpf_reads=1327 bpf_frames=1384
+LAN B (vtnet4) UP   rx=1369 first=136 late=0 dup=1220 stale=0 resync=0 wronglan=0 sup=13 san=0 other=0 tx=14 txerr=0 missing_twins=1 down_events=0 bpf_reads=1327 bpf_frames=1383
+
+[   14.587] twinpath/breaker: status
+twinpath breaker  t=14.6s  node 52:54:00:50:00:02  delivered=1458 queue_drop=0
+LAN A (vtnet3) UP   rx=1472 first=1315 late=0 dup=143 stale=0 resync=0 wronglan=0 sup=14 san=0 other=0 tx=15 txerr=0 missing_twins=0 down_events=0 bpf_reads=1430 bpf_frames=1487
+LAN B (vtnet4) UP   rx=1471 first=143 late=0 dup=1314 stale=0 resync=0 wronglan=0 sup=14 san=0 other=0 tx=15 txerr=0 missing_twins=1 down_events=0 bpf_reads=1430 bpf_frames=1486
+
+[   15.602] twinpath/breaker: status
+twinpath breaker  t=15.6s  node 52:54:00:50:00:02  delivered=1560 queue_drop=0
+LAN A (vtnet3) UP   rx=1575 first=1411 late=0 dup=149 stale=0 resync=0 wronglan=0 sup=15 san=0 other=0 tx=16 txerr=0 missing_twins=0 down_events=0 bpf_reads=1534 bpf_frames=1591
+LAN B (vtnet4) UP   rx=1574 first=149 late=0 dup=1410 stale=0 resync=0 wronglan=0 sup=15 san=0 other=0 tx=16 txerr=0 missing_twins=1 down_events=0 bpf_reads=1534 bpf_frames=1590
+
+[   16.622] twinpath/breaker: status
+twinpath breaker  t=16.6s  node 52:54:00:50:00:02  delivered=1662 queue_drop=0
+LAN A (vtnet3) UP   rx=1678 first=1507 late=0 dup=155 stale=0 resync=0 wronglan=0 sup=16 san=0 other=0 tx=17 txerr=0 missing_twins=0 down_events=0 bpf_reads=1637 bpf_frames=1695
+LAN B (vtnet4) UP   rx=1677 first=155 late=0 dup=1506 stale=0 resync=0 wronglan=0 sup=16 san=0 other=0 tx=17 txerr=0 missing_twins=1 down_events=0 bpf_reads=1638 bpf_frames=1694
+
+[   17.539] twinpath/breaker: status
+twinpath breaker  t=17.5s  node 52:54:00:50:00:02  delivered=1754 queue_drop=0
+LAN A (vtnet3) UP   rx=1771 first=1591 late=0 dup=163 stale=0 resync=0 wronglan=0 sup=17 san=0 other=0 tx=18 txerr=0 missing_twins=0 down_events=0 bpf_reads=1731 bpf_frames=1789
+LAN B (vtnet4) UP   rx=1769 first=163 late=0 dup=1589 stale=0 resync=0 wronglan=0 sup=17 san=0 other=0 tx=18 txerr=0 missing_twins=2 down_events=0 bpf_reads=1732 bpf_frames=1788
+
+[   18.558] twinpath/breaker: status
+twinpath breaker  t=18.6s  node 52:54:00:50:00:02  delivered=1788 queue_drop=0
+LAN A (vtnet3) UP   rx=1806 first=1624 late=0 dup=164 stale=0 resync=0 wronglan=0 sup=18 san=0 other=0 tx=19 txerr=0 missing_twins=0 down_events=0 bpf_reads=1772 bpf_frames=1825
+LAN B (vtnet4) UP   rx=1805 first=164 late=0 dup=1623 stale=0 resync=0 wronglan=0 sup=18 san=0 other=0 tx=19 txerr=0 missing_twins=1 down_events=0 bpf_reads=1773 bpf_frames=1824
+
+[   19.578] twinpath/breaker: status
+twinpath breaker  t=19.6s  node 52:54:00:50:00:02  delivered=1788 queue_drop=0
+LAN A (vtnet3) UP   rx=1807 first=1624 late=0 dup=164 stale=0 resync=0 wronglan=0 sup=19 san=0 other=0 tx=20 txerr=0 missing_twins=0 down_events=0 bpf_reads=1782 bpf_frames=1827
+LAN B (vtnet4) UP   rx=1806 first=164 late=0 dup=1623 stale=0 resync=0 wronglan=0 sup=19 san=0 other=0 tx=20 txerr=0 missing_twins=1 down_events=0 bpf_reads=1783 bpf_frames=1826
+
+[   20.598] twinpath/breaker: status
+twinpath breaker  t=20.6s  node 52:54:00:50:00:02  delivered=1788 queue_drop=0
+LAN A (vtnet3) UP   rx=1808 first=1624 late=0 dup=164 stale=0 resync=0 wronglan=0 sup=20 san=0 other=0 tx=21 txerr=0 missing_twins=0 down_events=0 bpf_reads=1793 bpf_frames=1829
+LAN B (vtnet4) UP   rx=1807 first=164 late=0 dup=1623 stale=0 resync=0 wronglan=0 sup=20 san=0 other=0 tx=21 txerr=0 missing_twins=1 down_events=0 bpf_reads=1794 bpf_frames=1828
+
+[   21.615] twinpath/breaker: status
+twinpath breaker  t=21.6s  node 52:54:00:50:00:02  delivered=1788 queue_drop=0
+LAN A (vtnet3) UP   rx=1809 first=1624 late=0 dup=164 stale=0 resync=0 wronglan=0 sup=21 san=0 other=0 tx=22 txerr=0 missing_twins=0 down_events=0 bpf_reads=1803 bpf_frames=1831
+LAN B (vtnet4) UP   rx=1808 first=164 late=0 dup=1623 stale=0 resync=0 wronglan=0 sup=21 san=0 other=0 tx=22 txerr=0 missing_twins=1 down_events=0 bpf_reads=1804 bpf_frames=1830
+
+[   22.635] twinpath/breaker: status
+twinpath breaker  t=22.6s  node 52:54:00:50:00:02  delivered=1788 queue_drop=0
+LAN A (vtnet3) UP   rx=1810 first=1624 late=0 dup=164 stale=0 resync=0 wronglan=0 sup=22 san=0 other=0 tx=23 txerr=0 missing_twins=0 down_events=0 bpf_reads=1814 bpf_frames=1833
+LAN B (vtnet4) UP   rx=1809 first=164 late=0 dup=1623 stale=0 resync=0 wronglan=0 sup=22 san=0 other=0 tx=23 txerr=0 missing_twins=1 down_events=0 bpf_reads=1815 bpf_frames=1832
+
+[   23.552] twinpath/breaker: status
+twinpath breaker  t=23.6s  node 52:54:00:50:00:02  delivered=1788 queue_drop=0
+LAN A (vtnet3) UP   rx=1811 first=1624 late=0 dup=164 stale=0 resync=0 wronglan=0 sup=23 san=0 other=0 tx=24 txerr=0 missing_twins=0 down_events=0 bpf_reads=1824 bpf_frames=1835
+LAN B (vtnet4) UP   rx=1810 first=164 late=0 dup=1623 stale=0 resync=0 wronglan=0 sup=23 san=0 other=0 tx=24 txerr=0 missing_twins=1 down_events=0 bpf_reads=1825 bpf_frames=1834
+
+[   23.858] twinpath/breaker: FINAL
+twinpath breaker  t=23.9s  node 52:54:00:50:00:02  delivered=1788 queue_drop=0
+LAN A (vtnet3) UP   rx=1811 first=1624 late=0 dup=164 stale=0 resync=0 wronglan=0 sup=23 san=0 other=0 tx=24 txerr=0 missing_twins=0 down_events=0 bpf_reads=1827 bpf_frames=1835
+LAN B (vtnet4) UP   rx=1810 first=164 late=0 dup=1623 stale=0 resync=0 wronglan=0 sup=23 san=0 other=0 tx=24 txerr=0 missing_twins=1 down_events=0 bpf_reads=1828 bpf_frames=1834
+
+[tpsup 17:59:01.230] ./twinpath stopped on request (exited with status 0)

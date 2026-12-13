@@ -1,0 +1,58 @@
+[    0.002] breaker: listening on /dev/twinpath/breaker for 36 s
+[    1.006] breaker: delivered=0 lost=0 dups=0 trips=0 link=OK breaker=CLOSED
+[    1.037] breaker: first message: sq=1 state=1, breaker CLOSED
+[    2.005] breaker: delivered=97 lost=0 dups=0 trips=0 link=OK breaker=CLOSED
+[    3.004] breaker: delivered=197 lost=0 dups=0 trips=0 link=OK breaker=CLOSED
+[    3.037] breaker: TRIP received (state 2): breaker OPEN
+[    4.007] breaker: delivered=298 lost=0 dups=0 trips=1 link=OK breaker=OPEN
+[    5.008] breaker: delivered=398 lost=0 dups=0 trips=1 link=OK breaker=OPEN
+[    5.036] breaker: CLOSE received (state 3): breaker CLOSED
+[    6.006] breaker: delivered=498 lost=0 dups=0 trips=1 link=OK breaker=CLOSED
+[    7.007] breaker: delivered=598 lost=0 dups=0 trips=1 link=OK breaker=CLOSED
+[    7.046] breaker: TRIP received (state 4): breaker OPEN
+[    8.004] breaker: delivered=697 lost=0 dups=0 trips=2 link=OK breaker=OPEN
+[    9.004] breaker: delivered=797 lost=0 dups=0 trips=2 link=OK breaker=OPEN
+[    9.046] breaker: CLOSE received (state 5): breaker CLOSED
+[   10.004] breaker: delivered=897 lost=0 dups=0 trips=2 link=OK breaker=CLOSED
+[   11.003] breaker: delivered=997 lost=0 dups=0 trips=2 link=OK breaker=CLOSED
+[   11.055] breaker: TRIP received (state 6): breaker OPEN
+[   12.005] breaker: delivered=1097 lost=0 dups=0 trips=3 link=OK breaker=OPEN
+[   12.924] breaker: SAFE DEFAULT: TwinPath driver gone (read: No such process); breaker left to local protection, ALARM raised
+[   13.003] breaker: delivered=1189 lost=0 dups=0 trips=3 link=SAFE breaker=OPEN
+[   13.715] breaker: TwinPath driver back: /dev/twinpath/breaker open again
+[   13.716] breaker: LINK RESTORED: messages arriving again through the restarted driver
+[   13.717] breaker: GAP: 26 message(s) never arrived (sq 1190..1215) while the driver was away
+[   13.718] breaker: CLOSE received (state 7): breaker CLOSED
+[   14.008] breaker: delivered=1272 lost=26 dups=0 trips=3 link=OK breaker=CLOSED
+[   15.006] breaker: delivered=1372 lost=26 dups=0 trips=3 link=OK breaker=CLOSED
+[   15.056] breaker: TRIP received (state 8): breaker OPEN
+[   16.002] breaker: delivered=1471 lost=26 dups=0 trips=4 link=OK breaker=OPEN
+[   17.005] breaker: delivered=1571 lost=26 dups=0 trips=4 link=OK breaker=OPEN
+[   17.065] breaker: CLOSE received (state 9): breaker CLOSED
+[   18.008] breaker: delivered=1672 lost=26 dups=0 trips=4 link=OK breaker=CLOSED
+[   19.007] breaker: delivered=1772 lost=26 dups=0 trips=4 link=OK breaker=CLOSED
+[   19.066] breaker: TRIP received (state 10): breaker OPEN
+[   20.007] breaker: delivered=1872 lost=26 dups=0 trips=5 link=OK breaker=OPEN
+[   21.005] breaker: delivered=1971 lost=26 dups=0 trips=5 link=OK breaker=OPEN
+[   21.065] breaker: CLOSE received (state 11): breaker CLOSED
+[   22.003] breaker: delivered=2071 lost=26 dups=0 trips=5 link=OK breaker=CLOSED
+[   23.007] breaker: delivered=2172 lost=26 dups=0 trips=5 link=OK breaker=CLOSED
+[   23.066] breaker: TRIP received (state 12): breaker OPEN
+[   24.003] breaker: delivered=2271 lost=26 dups=0 trips=6 link=OK breaker=OPEN
+[   25.008] breaker: delivered=2372 lost=26 dups=0 trips=6 link=OK breaker=OPEN
+[   25.075] breaker: CLOSE received (state 13): breaker CLOSED
+[   26.003] breaker: delivered=2471 lost=26 dups=0 trips=6 link=OK breaker=CLOSED
+[   27.003] breaker: delivered=2571 lost=26 dups=0 trips=6 link=OK breaker=CLOSED
+[   27.076] breaker: TRIP received (state 14): breaker OPEN
+[   28.009] breaker: delivered=2672 lost=26 dups=0 trips=7 link=OK breaker=OPEN
+[   29.007] breaker: delivered=2772 lost=26 dups=0 trips=7 link=OK breaker=OPEN
+[   29.088] breaker: CLOSE received (state 15): breaker CLOSED
+[   30.002] breaker: delivered=2871 lost=26 dups=0 trips=7 link=OK breaker=CLOSED
+[   31.002] breaker: delivered=2971 lost=26 dups=0 trips=7 link=OK breaker=CLOSED
+[   31.036] breaker: relay ended the session (planned): no more messages expected
+[   32.005] breaker: delivered=2974 lost=26 dups=0 trips=7 link=OK breaker=CLOSED
+[   33.004] breaker: delivered=2974 lost=26 dups=0 trips=7 link=OK breaker=CLOSED
+[   34.006] breaker: delivered=2974 lost=26 dups=0 trips=7 link=OK breaker=CLOSED
+[   35.006] breaker: delivered=2974 lost=26 dups=0 trips=7 link=OK breaker=CLOSED
+[   36.002] breaker: delivered=2974 lost=26 dups=0 trips=7 link=OK breaker=CLOSED
+BREAKER DONE delivered=2974 lost=26 (with the link OK 0, both networks down 0, driver away 26) dups=0 late_ignored=0 first_sq=1 last_sq=3003 trips=7 safe_events=1 (networks quiet 0, driver away 1) breaker=CLOSED
