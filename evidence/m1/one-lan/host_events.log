@@ -1,0 +1,5 @@
+[host 22:45:20] traffic started, both LANs up
+[host 22:45:31] LAN A cable cut
+[host 22:45:45] LAN A cable restored
+[host 22:45:56] LAN B cable cut
+[host 22:46:09] LAN B cable restored

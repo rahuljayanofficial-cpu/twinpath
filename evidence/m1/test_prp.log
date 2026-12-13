@@ -1,0 +1,31 @@
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+vtnet1: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+	ether 52:54:00:50:00:01
+ok    short frame padded to 60 octets, then the 6-octet trailer
+ok    trailer read back: sequence, LAN B, length
+ok    padding is zeros
+ok    wrong LSDU size: not taken for PRP
+ok    no 0x88FB suffix: not PRP
+ok    first copy on A delivered
+ok    its twin on B dropped
+ok    next frame first on B delivered
+ok    its twin on A dropped
+ok    LAN B 7 frames behind: 1000 delivered once, 993 twins dropped
+ok    out of order first copy delivered late
+ok    and its twin dropped
+ok    twin of the newest dropped
+ok    sequence wrap 65535 -> 0: no loss, no duplicate
+ok    older than the window: stale, dropped
+ok    just inside the window: delivered
+ok    jump past the window: delivered
+ok    the old twin after the jump: stale
+ok    LAN A cut for 1000 of 3000 frames: 3000 delivered once
+ok    restart: seq 1 again on A looks old
+ok    restart: and on B
+ok    restart: seq 2 on A
+ok    restart: seq 2 on B starts a new window
+ok    restart: traffic flows again, twins dropped
+ok    LAN A copying every frame: each delivered once, no resync
+ok    supervision frame carries a trailer
+ok    supervision frame read back: node MAC and number
+PASSED: 27 of 27 passed

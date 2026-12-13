@@ -1,0 +1,5 @@
+[guest 17:15:21] HOST: traffic started, both LANs up
+[guest 17:15:33] HOST: LAN A cable cut
+[guest 17:15:46] HOST: LAN A cable restored
+[guest 17:15:57] HOST: LAN B cable cut
+[guest 17:16:11] HOST: LAN B cable restored
