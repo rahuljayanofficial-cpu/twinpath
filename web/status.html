@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwinPath: trip channel status</title>
+<!-- Served by tpview from the QNX target. Everything is inline: no fonts or scripts from elsewhere. -->
+<style>
+  :root { --bg:#0d1520; --card:#152030; --line:#22334a; --text:#e9eff6; --dim:#8fa3b9;
+          --ok:#2fd27a; --bad:#ff5252; --warn:#ffb020; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.4 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  header { display: flex; align-items: baseline; gap: 14px; padding: 16px 24px 4px; }
+  header h1 { margin: 0; font-size: 24px; letter-spacing: .3px; }
+  header .sub { color: var(--dim); }
+  header .clock { margin-left: auto; color: var(--dim); font-variant-numeric: tabular-nums; }
+  main { display: grid; grid-template-columns: 1fr 1fr 1.1fr; grid-auto-rows: auto; gap: 14px; padding: 12px 24px 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .card h2 { margin: 0 0 6px; font-size: 13px; color: var(--dim); font-weight: 600;
+             text-transform: uppercase; letter-spacing: 1px; }
+  .net.down { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad) inset; }
+  .state { font-size: 28px; font-weight: 700; margin: 2px 0 4px; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .why { min-height: 42px; }
+  .side { color: var(--dim); font-size: 13px; margin-top: 6px; }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .num b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+  .num span { color: var(--dim); font-size: 12px; }
+  .brk { grid-column: 3; grid-row: 1 / span 2; display: flex; flex-direction: column; }
+  .brk svg { width: 100%; height: 86px; margin: 4px 0 2px; }
+  .chan { font-size: 17px; font-weight: 600; padding: 10px 12px; border-radius: 8px; margin: 8px 0 4px;
+          background: #0f2a1c; }
+  .chan.bad { background: #3a1015; }
+  .chan.wait { background: #33280c; color: var(--warn); }
+  .big { font-size: 34px; }
+  .events { grid-column: 1 / span 2; }
+  .events ol { list-style: none; margin: 0; padding: 0; font: 13px/1.55 Consolas, "Cascadia Mono", monospace; }
+  .events li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .events time { color: var(--dim); margin-right: 8px; }
+  .events .hot { color: var(--warn); }
+  .alarm { animation: blink 1s steps(2, start) infinite; }
+  @keyframes blink { 50% { opacity: .45; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>TwinPath</h1>
+  <span class="sub">trip channel from the protection relay to the breaker, over two independent networks &middot; QNX 8.0</span>
+  <span class="clock" id="clock">connecting&hellip;</span>
+</header>
+<main>
+  <section class="card net" id="netA">
+    <h2>Network A</h2>
+    <div class="state" id="stA">&hellip;</div>
+    <div class="why" id="whyA"></div>
+    <div class="nums">
+      <div class="num"><b id="rxA">0</b><span>frames received</span></div>
+      <div class="num"><b id="firstA">0</b><span>delivered first</span></div>
+      <div class="num"><b id="dupA">0</b><span>twins dropped</span></div>
+    </div>
+    <div class="side" id="sideA"></div>
+  </section>
+  <section class="card net" id="netB">
+    <h2>Network B</h2>
+    <div class="state" id="stB">&hellip;</div>
+    <div class="why" id="whyB"></div>
+    <div class="nums">
+      <div class="num"><b id="rxB">0</b><span>frames received</span></div>
+      <div class="num"><b id="firstB">0</b><span>delivered first</span></div>
+      <div class="num"><b id="dupB">0</b><span>twins dropped</span></div>
+    </div>
+    <div class="side" id="sideB"></div>
+  </section>
+  <section class="card brk">
+    <h2>Breaker</h2>
+    <svg viewBox="0 0 240 86" aria-hidden="true">
+      <line x1="8" y1="58" x2="84" y2="58" stroke="#8fa3b9" stroke-width="4"/>
+      <circle cx="84" cy="58" r="6" fill="#8fa3b9"/>
+      <line id="blade" x1="84" y1="58" x2="156" y2="58" stroke="#e9eff6" stroke-width="6" stroke-linecap="round"
+            style="transform-origin: 84px 58px; transition: transform .2s"/>
+      <circle cx="156" cy="58" r="6" fill="#8fa3b9"/>
+      <line x1="156" y1="58" x2="232" y2="58" stroke="#8fa3b9" stroke-width="4"/>
+    </svg>
+    <div class="state big" id="brk">&hellip;</div>
+    <div class="chan wait" id="chan">Waiting for the first message</div>
+    <div class="nums">
+      <div class="num"><b id="delivered">0</b><span>messages delivered</span></div>
+      <div class="num"><b id="lostOk" class="ok">0</b><span>lost while a network was up</span></div>
+      <div class="num"><b id="trips">0</b><span>trips carried out</span></div>
+    </div>
+    <div class="side" id="lostOther"></div>
+    <div class="side" id="drv"></div>
+  </section>
+  <section class="card events">
+    <h2>What happened</h2>
+    <ol id="ev"></ol>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n || 0).toLocaleString('en-US');
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+function lanView(x, b, r) {
+  const L = 'AB'[x], st = $('st' + L), why = $('why' + L), card = $('net' + L);
+  if (!b) {
+    st.textContent = 'NO DATA'; st.className = 'state warn'; card.classList.remove('down');
+    why.textContent = 'The TwinPath driver at the breaker is being started again';
+  } else {
+    const l = b.lans[x];
+    card.classList.toggle('down', !!l.down);
+    if (l.down) {
+      st.textContent = 'BROKEN'; st.className = 'state bad';
+      why.textContent = 'Named by TwinPath: ' + l.why;
+    } else {
+      st.textContent = 'CARRYING TRAFFIC'; st.className = 'state ok';
+      why.textContent = l.down_events ? 'Back after ' + l.down_events + ' fault' + (l.down_events > 1 ? 's' : '') + '; every message arrives here too'
+                                      : 'Every message arrives here too';
+    }
+    $('rx' + L).textContent = fmt(l.rx); $('first' + L).textContent = fmt(l.first); $('dup' + L).textContent = fmt(l.dup);
+  }
+  const rl = r && r.lans[x];
+  $('side' + L).textContent = 'At the relay: ' + (!rl ? 'no data' : rl.down ? 'BROKEN (' + rl.why + ')' : 'carrying traffic');
+}
+
+function events(s) {
+  const out = [];
+  const take = (list, who) => (list || []).forEach(e => out.push([e.slice(0, 8), who + e.slice(9)]));
+  if (s.nodes.breaker) take(s.nodes.breaker.events, 'TwinPath at the breaker: ');
+  if (s.nodes.relay) take(s.nodes.relay.events, 'TwinPath at the relay: ');
+  if (s.breaker) take(s.breaker.events, 'Breaker: ');
+  out.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+  $('ev').innerHTML = out.reverse().slice(0, 9).map(([t, m]) =>
+    '<li class="' + (/DOWN|SAFE|GAP|gone/.test(m) ? 'hot' : '') + '"><time>' + t + '</time>' + esc(m) + '</li>').join('');
+}
+
+async function tick() {
+  let s;
+  try {
+    s = await (await fetch('/status.json', { cache: 'no-store' })).json();
+  } catch (e) {
+    $('clock').textContent = 'no answer from the QNX target';
+    return;
+  }
+  $('clock').textContent = 'target clock ' + s.time;
+  const b = s.nodes.breaker, r = s.nodes.relay, k = s.breaker;
+  lanView(0, b, r);
+  lanView(1, b, r);
+  if (k) {
+    $('brk').textContent = k.breaker_open ? 'OPEN (tripped)' : 'CLOSED';
+    $('blade').style.transform = k.breaker_open ? 'rotate(-32deg)' : 'none';
+    const ch = $('chan');
+    if (!k.started) { ch.textContent = 'Waiting for the first message'; ch.className = 'chan wait'; }
+    else if (k.safe_cause === 1) { ch.textContent = 'SAFE DEFAULT · ALARM: no message for ' + k.tal_ms + ' ms on either network'; ch.className = 'chan bad alarm'; }
+    else if (k.safe_cause === 2) { ch.textContent = 'SAFE DEFAULT · ALARM: the TwinPath driver is away, being started again'; ch.className = 'chan bad alarm'; }
+    else if (k.ended || !k.running) { ch.textContent = 'Session ended by the relay (planned)'; ch.className = 'chan'; }
+    else { ch.textContent = 'Trip channel OK: every message on time'; ch.className = 'chan ok'; }
+    $('delivered').textContent = fmt(k.delivered);
+    $('lostOk').textContent = fmt(k.lost_ok);
+    $('lostOk').className = k.lost_ok ? 'bad' : 'ok';
+    $('trips').textContent = fmt(k.trips);
+    $('lostOther').textContent = 'Missed while both networks were down: ' + fmt(k.lost_quiet) +
+                                 ' · while the driver was away: ' + fmt(k.lost_driver);
+  }
+  $('drv').textContent = b ? 'TwinPath driver at the breaker: running' + (b.restarts ? ', started again ' + b.restarts + '× by its supervisor' : '')
+                           : 'TwinPath driver at the breaker: away, its supervisor is starting it again';
+  events(s);
+}
+setInterval(tick, 250);
+tick();
+</script>
+</body>
+</html>

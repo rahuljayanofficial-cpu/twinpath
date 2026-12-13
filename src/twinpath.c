@@ -54,6 +54,7 @@ struct lan {
     uint64_t    rx, first, late, dup, stale, resync, wronglan, sup, san, other;
     uint64_t    tx, txerr, down_events;
     uint64_t    reads, raw;           /* BPF reads that returned data, frames they held */
+    char        why[96];      /* why this LAN was last named DOWN */
 };
 
 struct node {
@@ -74,13 +75,17 @@ static uint16_t tx_seq, sup_seq;
 static uint64_t t0, delivered, qdrop;
 static unsigned down_run = 50, down_ms = 200, sup_ms = 1000, silent_ms = 2500;
 static int      rx_prio = 40;
+static unsigned restarts;              /* from the supervisor (tpsup), via TWINPATH_RESTARTS */
+#define NEV 8
+static char     evs[NEV][128];         /* the last events, for the status view */
+static unsigned nev;
 static volatile sig_atomic_t stop;
 
 static struct { uint16_t len; uint8_t d[PRP_MAX_FRAME]; } q[QLEN];
 static unsigned qhead, qtail;
 static struct { int active; rcvid_t rcvid; size_t max; } waiter;
 
-static iofunc_attr_t dev_attr, st_attr;
+static iofunc_attr_t dev_attr, st_attr, js_attr;
 
 static uint64_t now_ms(void)
 {
@@ -98,6 +103,37 @@ static void say(const char *fmt, ...)
     va_end(ap);
     putchar('\n');
     fflush(stdout);
+}
+
+/* A log line that also goes into the status view's list of events (called with mu held). */
+static void event(const char *fmt, ...)
+{
+    char b[112];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(b, sizeof b, fmt, ap);
+    va_end(ap);
+    say("%s", b);
+    for (char *p = b; *p; p++)                 /* keep it a plain JSON string */
+        if (*p == '"' || *p == '\\' || (unsigned char)*p < 32)
+            *p = '\'';
+    time_t t = time(NULL);
+    struct tm tm;
+    localtime_r(&t, &tm);
+    snprintf(evs[nev % NEV], sizeof evs[0], "%02d:%02d:%02d %s", tm.tm_hour, tm.tm_min, tm.tm_sec, b);
+    nev++;
+}
+
+static void add(char *b, size_t sz, size_t *n, const char *fmt, ...)
+{
+    if (*n + 1 >= sz)
+        return;
+    va_list ap;
+    va_start(ap, fmt);
+    int k = vsnprintf(b + *n, sz - *n, fmt, ap);
+    va_end(ap);
+    if (k > 0)
+        *n = *n + (size_t)k < sz ? *n + (size_t)k : sz - 1;
 }
 
 static const char *mac_str(const uint8_t *m, char *b)
@@ -136,13 +172,40 @@ static int status_text(char *b, size_t sz)
     return n;
 }
 
+/* The same counters as JSON, for the status view: /dev/twinpath/<name>.json */
+static size_t status_json(char *b, size_t sz)
+{
+    char m[18];
+    size_t n = 0;
+    add(b, sz, &n, "{\"node\":\"%s\",\"mac\":\"%s\",\"up_s\":%.1f,\"restarts\":%u,\"delivered\":%llu,"
+        "\"queue_drop\":%llu,\"lans\":[", name, mac_str(my_mac, m), (double)(now_ms() - t0) / 1000.0, restarts,
+        (unsigned long long)delivered, (unsigned long long)qdrop);
+    for (int x = 0; x < 2; x++) {
+        const struct lan *l = &L[x];
+        add(b, sz, &n, "%s{\"lan\":\"%c\",\"if\":\"%s\",\"down\":%d,\"rx\":%llu,\"first\":%llu,\"late\":%llu,"
+            "\"dup\":%llu,\"stale\":%llu,\"sup\":%llu,\"tx\":%llu,\"txerr\":%llu,\"missing\":%lld,"
+            "\"down_events\":%llu,\"why\":\"%s\"}", x ? "," : "", PRP_LAN_NAME(x), l->ifname, l->down,
+            (unsigned long long)l->rx, (unsigned long long)l->first, (unsigned long long)l->late,
+            (unsigned long long)l->dup, (unsigned long long)l->stale, (unsigned long long)l->sup,
+            (unsigned long long)l->tx, (unsigned long long)l->txerr, (long long)missing_on(x),
+            (unsigned long long)l->down_events, l->why);
+    }
+    add(b, sz, &n, "],\"events\":[");
+    unsigned first = nev > NEV ? nev - NEV : 0;
+    for (unsigned i = first; i < nev; i++)
+        add(b, sz, &n, "%s\"%s\"", i > first ? "," : "", evs[i % NEV]);
+    add(b, sz, &n, "]}\n");
+    return n;
+}
+
 /* ---- LAN health (called with mu held) ---- */
 
 static void lan_down(int x, const char *why)
 {
     L[x].down = 1;
     L[x].down_events++;
-    say("LAN %c (%s) DOWN: %s", PRP_LAN_NAME(x), L[x].ifname, why);
+    snprintf(L[x].why, sizeof L[x].why, "%s", why);
+    event("LAN %c (%s) DOWN: %s", PRP_LAN_NAME(x), L[x].ifname, why);
 }
 
 static void lan_heard(int x, uint64_t now)
@@ -151,7 +214,7 @@ static void lan_heard(int x, uint64_t now)
     L[x].miss_run = 0;
     if (L[x].down) {
         L[x].down = 0;
-        say("LAN %c (%s) UP: PRP frames arriving again", PRP_LAN_NAME(x), L[x].ifname);
+        event("LAN %c (%s) UP: PRP frames arriving again", PRP_LAN_NAME(x), L[x].ifname);
     }
 }
 
@@ -492,10 +555,10 @@ static int io_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb)
     if ((msg->i.xtype & _IO_XTYPE_MASK) != _IO_XTYPE_NONE)
         return ENOSYS;
 
-    if (ocb->attr == &st_attr) {        /* the counters, as text */
-        char txt[1024];
+    if (ocb->attr == &st_attr || ocb->attr == &js_attr) {   /* the counters, as text or JSON */
+        char txt[3072];
         pthread_mutex_lock(&mu);
-        int len = status_text(txt, sizeof txt);
+        int len = ocb->attr == &st_attr ? status_text(txt, sizeof txt) : (int)status_json(txt, sizeof txt);
         pthread_mutex_unlock(&mu);
         if (len < 0)
             len = 0;
@@ -587,7 +650,7 @@ static void usage(void)
 {
     fprintf(stderr,
             "usage: twinpath -n NAME -a IF_A -b IF_B [-e ETHERTYPE] [-m MAC] [-r RUN] [-d MS] [-s SUP_MS] [-q SILENT_MS] [-p PRIO]\n"
-            "  -n  name: serves /dev/twinpath/NAME and /dev/twinpath/NAME.status\n"
+            "  -n  name: serves /dev/twinpath/NAME, NAME.status (text) and NAME.json\n"
             "  -a  interface on LAN A, -b interface on LAN B (both carry this node's MAC)\n"
             "  -e  EtherType delivered to readers (default 0x88B5)\n"
             "  -m  node MAC (default: LAN A's)\n"
@@ -602,7 +665,7 @@ static void usage(void)
 int main(int argc, char **argv)
 {
     const char *mac_opt = NULL;
-    char m[18], path[PATH_MAX], spath[PATH_MAX];
+    char m[18], path[PATH_MAX], spath[PATH_MAX], jpath[PATH_MAX];
     int c;
 
     while ((c = getopt(argc, argv, "n:a:b:e:m:r:d:s:q:p:")) != -1) {
@@ -639,7 +702,14 @@ int main(int argc, char **argv)
         say("cannot read the MAC of %s", L[PRP_LAN_A].ifname);
         return 1;
     }
-    /* A new counter start, so receivers don't take our first frames for old ones. */
+    const char *rs = getenv("TWINPATH_RESTARTS");
+    restarts = rs ? (unsigned)strtoul(rs, NULL, 10) : 0;
+    /* NodeRebootInterval: stay silent a moment, so receivers forget the sequence numbers of
+       an earlier life of this node, and start the counter somewhere new as well. */
+    if (restarts)
+        event("started again by its supervisor (restart %u); silent %u ms before sending (NodeRebootInterval)",
+              restarts, PRP_NODE_REBOOT_MS);
+    usleep(PRP_NODE_REBOOT_MS * 1000u);
     tx_seq = (uint16_t)(ClockCycles() ^ (uint64_t)getpid() * 2654435761u);
 
     dispatch_t *dpp = dispatch_create();
@@ -659,10 +729,13 @@ int main(int argc, char **argv)
     iofuncs.unblock = io_unblock;
     iofunc_attr_init(&dev_attr, S_IFCHR | 0666, NULL, NULL);
     iofunc_attr_init(&st_attr, S_IFREG | 0444, NULL, NULL);
+    iofunc_attr_init(&js_attr, S_IFREG | 0444, NULL, NULL);
     snprintf(path, sizeof path, "/dev/twinpath/%s", name);
     snprintf(spath, sizeof spath, "/dev/twinpath/%s.status", name);
+    snprintf(jpath, sizeof jpath, "/dev/twinpath/%s.json", name);
     if (resmgr_attach(dpp, &rattr, path, _FTYPE_ANY, 0, &cfuncs, &iofuncs, &dev_attr) == -1 ||
-        resmgr_attach(dpp, &rattr, spath, _FTYPE_ANY, 0, &cfuncs, &iofuncs, &st_attr) == -1) {
+        resmgr_attach(dpp, &rattr, spath, _FTYPE_ANY, 0, &cfuncs, &iofuncs, &st_attr) == -1 ||
+        resmgr_attach(dpp, &rattr, jpath, _FTYPE_ANY, 0, &cfuncs, &iofuncs, &js_attr) == -1) {
         say("resmgr_attach: %s", strerror(errno));
         return 1;
     }

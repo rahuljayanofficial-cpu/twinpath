@@ -25,6 +25,7 @@
 #define PRP_SUP_TLV_DD      20u      /* TLV type: node in duplicate-discard mode */
 #define PRP_SUP_VERSION     1u
 #define PRP_WINDOW          4096u    /* sequence numbers remembered per sender; divides 65536 */
+#define PRP_NODE_REBOOT_MS  500    /* NodeRebootInterval: a (re)started node stays silent this long */
 #define PRP_ENTRY_FORGET_MS 400u     /* IEC 62439-3 EntryForgetTime */
 
 /* What the duplicate-discard window decides for one received frame. */
