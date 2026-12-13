@@ -59,6 +59,13 @@ int prp_parse_rct(const uint8_t *frame, size_t len, uint16_t *seq, int *lanid, s
 
 void prp_window_reset(struct prp_window *w);
 
+/* EntryForgetTime: forgets the window of a node that was silent longer than PRP_ENTRY_FORGET_MS,
+   so a restarted node is not taken for an old one; returns 1 if it did. A frame within
+   PRP_CONTINUE of the old head continues the old numbering (the receiver stalled, the sender did
+   not restart), so the window is kept and a late twin is still recognised. */
+#define PRP_CONTINUE 256
+int prp_window_forget(struct prp_window *w, uint16_t seq, uint64_t silent_ms);
+
 /* Classifies a frame with sequence number `seq` received on `lan`. */
 enum prp_verdict prp_window_check(struct prp_window *w, uint16_t seq, int lan);
 

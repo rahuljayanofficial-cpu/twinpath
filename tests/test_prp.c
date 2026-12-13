@@ -140,6 +140,15 @@ int main(void)
     EXPECT(prp_parse_supervision(f, inner, got, &ss) && ss == 77 && memcmp(got, mac, 6) == 0,
            "supervision frame read back: node MAC and number");
 
+    /* EntryForgetTime: a stalled receiver keeps its window, a restarted sender gets a new one. */
+    prp_window_reset(&w);
+    chk(&w, 500, PRP_LAN_A);
+    EXPECT(!prp_window_forget(&w, 500, 450) && chk(&w, 500, PRP_LAN_B) == PRP_DUPLICATE,
+           "after 450 ms of silence the twin of the last frame is still a duplicate");
+    EXPECT(!prp_window_forget(&w, 40000, 300), "silence shorter than EntryForgetTime keeps the window");
+    EXPECT(prp_window_forget(&w, 40000, 600) && is_first(chk(&w, 40000, PRP_LAN_A)),
+           "a node silent 600 ms that comes back far from its old numbers gets a new window");
+
     printf("%s: %d of %d passed\n", failed ? "FAILED" : "PASSED", run - failed, run);
     return failed != 0;
 }

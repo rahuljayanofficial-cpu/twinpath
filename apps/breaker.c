@@ -8,7 +8,9 @@
  * the device again until the restarted driver answers.
  *
  * Messages that never arrived are counted by what was going on when they went
- * missing: the link OK (that must stay 0), both networks quiet, or the driver away.
+ * missing: the link OK (that must stay 0), both networks quiet, or the driver away. A gap found
+ * within a second of the link coming back belongs to that outage: the first messages after it can
+ * be older ones still on their way, so the gap may only show a few messages later.
  * The state is published in shared memory (view.h) for the status view.
  *
  * Copyright (c) 2026 the TwinPath authors. MIT licence, see LICENSE.
@@ -35,6 +37,8 @@ static uint32_t seen[4096 / 32];             /* message numbers received, for th
 static uint32_t first_sq, last_sq, last_st;
 static unsigned tal_ms = 500, secs = 70;
 static int started, breaker_open, ended, driver_ok, safe = CAUSE_NONE;
+static int outage = CAUSE_NONE;           /* the last outage, and when it ended */
+static uint64_t outage_end;
 static struct { uint32_t from, to; int cause; } gaps[32];   /* the last gaps, to credit late messages */
 static unsigned ngaps;
 static char evs[BV_EVENTS][BV_EVLEN];
@@ -166,6 +170,8 @@ static void on_message(const struct trip_msg *t)
         event("first message: sq=%u state=%u, breaker %s", t->sq, t->st, breaker_open ? "OPEN" : "CLOSED");
     } else if (safe != CAUSE_NONE) {
         restored = safe;
+        outage = safe;
+        outage_end = now;
         safe = CAUSE_NONE;
         if (restored == CAUSE_QUIET)
             event("LINK RESTORED after %llu ms: messages arriving again", (unsigned long long)(now - last_rx));
@@ -202,12 +208,13 @@ static void on_message(const struct trip_msg *t)
     }
     if (t->sq != last_sq + 1) {
         uint32_t k = t->sq - last_sq - 1;
-        lost[restored] += k;
+        int c = outage != CAUSE_NONE && now - outage_end <= 1000 ? outage : CAUSE_NONE;
+        lost[c] += k;
         gaps[ngaps % 32].from = last_sq + 1;
         gaps[ngaps % 32].to = t->sq - 1;
-        gaps[ngaps % 32].cause = restored;
+        gaps[ngaps % 32].cause = c;
         ngaps++;
-        event("GAP: %u message(s) never arrived (sq %u..%u) %s", k, last_sq + 1, t->sq - 1, cause_name[restored]);
+        event("GAP: %u message(s) never arrived (sq %u..%u) %s", k, last_sq + 1, t->sq - 1, cause_name[c]);
     }
     last_sq = t->sq;
     if (t->type == TRIP_TYPE_END) {

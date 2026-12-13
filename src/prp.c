@@ -74,6 +74,17 @@ void prp_window_reset(struct prp_window *w)
     memset(w, 0, sizeof *w);
 }
 
+int prp_window_forget(struct prp_window *w, uint16_t seq, uint64_t silent_ms)
+{
+    if (!w->synced || silent_ms <= PRP_ENTRY_FORGET_MS)
+        return 0;
+    int d = (int16_t)(uint16_t)(seq - w->head);
+    if (d >= -PRP_CONTINUE && d <= PRP_CONTINUE)
+        return 0;
+    prp_window_reset(w);
+    return 1;
+}
+
 static void start_at(struct prp_window *w, uint16_t seq)
 {
     memset(w->seen, 0, sizeof w->seen);

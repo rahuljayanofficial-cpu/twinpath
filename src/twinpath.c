@@ -296,8 +296,11 @@ static void handle_frame(int x, const uint8_t *f, size_t len)
     if (lanid != (int)PRP_LANID(x))
         l->wronglan++;                  /* LAN A's frame on LAN B or the reverse: miswired */
     struct node *n = node_get(f + 6);
-    if (n->last_ms && now - n->last_ms > PRP_ENTRY_FORGET_MS)
-        prp_window_reset(&n->win);      /* silent longer than EntryForgetTime */
+    if (n->last_ms && prp_window_forget(&n->win, seq, now - n->last_ms)) {   /* EntryForgetTime */
+        char m[18];
+        say("node %s silent %llu ms, back with new numbers: its window is forgotten", mac_str(f + 6, m),
+            (unsigned long long)(now - n->last_ms));
+    }
     n->last_ms = now;
 
     if (type == PRP_SUP_ETHERTYPE) {

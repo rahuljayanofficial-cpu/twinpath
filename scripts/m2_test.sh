@@ -117,8 +117,10 @@ run_restart() {
 }
 
 mkdir -p "$OUT"
-scp -q -O "${O[@]}" -P "$SSH_PORT" "$REPO"/build/x86_64/{twinpath,relay,breaker,tpsup,tpview} "$REPO/web/status.html" root@127.0.0.1:/tmp/
-g "mkdir -p /tmp/tp; cd /tmp; mv twinpath relay breaker tpsup tpview status.html /tmp/tp/
-   cd /tmp/tp; chmod +x twinpath relay breaker tpsup tpview
+scp -q -O "${O[@]}" -P "$SSH_PORT" "$REPO"/build/x86_64/{twinpath,relay,breaker,tpsup,tpview,test_prp} "$REPO/web/status.html" root@127.0.0.1:/tmp/
+g "mkdir -p /tmp/tp; cd /tmp; mv twinpath relay breaker tpsup tpview test_prp status.html /tmp/tp/
+   cd /tmp/tp; chmod +x twinpath relay breaker tpsup tpview test_prp
    ./tpview -P 8080 -w /tmp/tp/status.html relay breaker > /tmp/tpview.log 2>&1 &"
+g "uname -a; /tmp/tp/test_prp" > "$OUT/test_prp.log" 2>&1 || true
+tail -n 1 "$OUT/test_prp.log"
 for r in ${*:-smoke faults restart}; do "run_$r"; done

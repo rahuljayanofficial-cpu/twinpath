@@ -14,6 +14,6 @@ for i in $(seq 1 150); do
 done
 bash "$HERE/m2_test.sh" "$@"; rc=$?
 bash "$HERE/vm.sh" stop; sleep 3
-mkdir -p "$OUT"; cp "$VMDIR/switch.log" "$OUT/switch.log" 2>/dev/null || true
+mkdir -p "$OUT"; cp "$VMDIR"/switch_a.log "$VMDIR"/switch_b.log "$OUT/" 2>/dev/null || true
 echo "m2_all: exit $rc"
 exit $rc
